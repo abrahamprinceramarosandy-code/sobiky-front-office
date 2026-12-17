@@ -1,0 +1,47 @@
+# Dépendances et builds (recréés par npm install et npm run build)
+node_modules
+dist
+dist-ssr
+.netlify
+
+# Claude Code et outils associés
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+.playwright-mcp/
+
+# Documents internes (cahier des charges, liste produit avec les tarifs atelier, etc.)
+docs/contexte-projet.md
+*.pdf
+
+# Texte d'exemple fourni par Vite. Retirer cette ligne le jour où un vrai README est écrit.
+README.md
+
+# Clés et mots de passe
+.env
+.env.*
+!.env.example
+*.local
+
+# Journaux
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Éditeurs et système
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* AV Estiana (titres), préchargée dans index.html. */
+@font-face {
+  font-family: "AV Estiana";
+  src:
+    local("AV Estiana Medium"),
+    local("AVEstiana-Medium"),
+    url("/fonts/AVEstiana-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AV Estiana";
+  src:
+    local("AV Estiana Bold"),
+    local("AVEstiana-Bold"),
+    url("/fonts/AVEstiana-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tokens issus des variables du fichier Figma « Site Sobiky ». */
+@theme {
+  --font-sans: "Google Sans Flex", system-ui, sans-serif;
+  --font-display: "AV Estiana", "Google Sans Flex", system-ui, sans-serif;
+
+  --color-ivoire-50: #fcf9f4;
+  --color-ivoire-100: #f7f1e7;
+  --color-ivoire-200: #f2e8d9;
+  --color-ivoire-300: #e5d6bf;
+  --color-ivoire-400: #d3bfa0;
+
+  --color-vert-100: #e8ece0;
+  --color-vert-300: #aeb896;
+  --color-vert-500: #6f7d4e;
+  --color-vert-600: #5a663e;
+  --color-vert-800: #3b4427;
+
+  --color-terracota-100: #f9e6e1;
+  --color-terracota-500: #e06d53;
+  --color-terracota-600: #c4553c;
+  --color-terracota-800: #8c3622;
+
+  --color-or-500: #e4bb79;
+  --color-or-700: #b58a46;
+
+  --color-gris-200: #e3e1dc;
+  --color-gris-300: #cfcbc4;
+  --color-gris-500: #8e8a82;
+
+  --color-erreur: #c93b2b;
+
+  --color-marron-400: #8f7761;
+  --color-marron-500: #785d43;
+  --color-marron-600: #61472e;
+  --color-marron-700: #4a3521;
+  --color-marron-800: #332315;
+
+  /* Ombre des cartes au survol (état « Hover » des composants Figma). */
+  --shadow-carte: 0 8px 24px 0 #3323151a;
+}
+
+/*
+ * Styles de texte de la maquette. Comme dans Figma, la boîte de texte est
+ * rognée à la hauteur des capitales (text-box-trim) pour que les espacements
+ * correspondent exactement aux valeurs du design.
+ */
+@utility text-trim {
+  text-box: trim-both cap alphabetic;
+}
+
+/*
+ * Mise en page fluide : la maquette est en 1920 px avec 120 px de marge.
+ * page-x donne exactement 120 px à 1920 px et réduit la marge en dessous.
+ */
+@utility page-x {
+  padding-inline: clamp(20px, 6.25vw, 120px);
+}
+
+@utility page {
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 6.25vw, 120px);
+}
+
+/* Les titres gardent leur taille Figma à 1920 px et diminuent sur les écrans plus étroits. */
+@utility typo-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(38px, 3.334vw, 64px);
+  line-height: 1.125;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(30px, 2.5vw, 48px);
+  line-height: 1.1667;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 1.667vw, 32px);
+  line-height: 1.25;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 32px;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-intro {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(18px, 1.25vw, 24px);
+  line-height: 1.3334;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-nav {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-small {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-button {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  text-transform: uppercase;
+  text-box: trim-both cap alphabetic;
+}
+
+@utility typo-caption {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Survol des cartes : bordure verte et ombre, en 300 ms ease-out comme le prototype Figma. */
+@utility carte-survol {
+  transition:
+    border-color 300ms ease-out,
+    box-shadow 300ms ease-out;
+  &:hover,
+  &:focus-within {
+    border-color: var(--color-vert-500);
+    box-shadow: var(--shadow-carte);
+  }
+}
+
+@utility sans-ascenseur {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-ivoire-50 font-sans text-marron-700 antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-marron-600);
+    outline-offset: 3px;
+  }
+
+  /* Sur les fonds foncés (photos, vert, marron), le contour de focus passe en crème. */
+  [data-fond-fonce] :focus-visible {
+    outline-color: var(--color-ivoire-200);
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+/*
+ * Apparition au défilement, jouée par src/hooks/useReveal.js (Motion).
+ * - data-reveal : l'élément apparaît quand il entre à l'écran.
+ * - data-reveal-group : ses enfants apparaissent l'un après l'autre.
+ * La classe .anim (src/main.jsx) et la media query garantissent que rien n'est masqué si l'animation
+ * ne peut pas être jouée.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .anim [data-reveal]:not([data-visible]),
+  .anim [data-reveal-group]:not([data-visible]) > * {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 1ms !important;
+  }
+}
